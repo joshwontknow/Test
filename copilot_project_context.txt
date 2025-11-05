@@ -1,0 +1,110 @@
+Project Context: Local Topic Modeling Pipeline (Offline AI/NLP Project)
+
+You are assisting in the continuation and refinement of a Python project called LocalTopicModel, developed in Visual Studio 2022.  
+The project’s goal is to analyze conversation transcripts (stored as JSON, exported to CSV from SQL) and automatically determine the topics being discussed, along with the likelihood (%) of each possible topic.
+
+This project runs fully offline — all ML models are downloaded locally, and no external APIs are used.
+
+---
+
+### Current Project Structure
+
+LocalTopicModel/
+│
+├── data/
+│   ├── transcripts.csv          # CSV with Interaction GUID + Transcript text
+│
+├── models/
+│   ├── sentence-transformer/    # all-MiniLM-L6-v2 model (from SentenceTransformers)
+│   └── bertopic_model/          # Saved BERTopic model scaffold
+│
+├── scripts/
+│   ├── 00_download_models.py    # Downloads and saves models locally
+│   ├── 01_preprocess.py         # Loads CSV, cleans text
+│   ├── 02_embeddings.py         # Generates embeddings for each transcript
+│   ├── 03_topic_model.py        # Runs BERTopic, extracts topics
+│   └── 99_env_check.py          # (optional) Verifies environment + GPU availability
+│
+└── requirements.txt
+
+---
+
+### Environment / Dependencies
+
+All libraries are installed in a local virtual environment.  
+The requirements.txt includes:
+
+torch  
+numpy  
+pandas  
+scikit-learn  
+transformers  
+sentence-transformers  
+bertopic  
+umap-learn  
+hdbscan  
+joblib  
+nltk  
+tqdm  
+matplotlib  
+plotly  
+ipykernel  
+python-dotenv  
+psutil
+
+Models are pre-downloaded and saved locally:  
+- Sentence embedding model: all-MiniLM-L6-v2  
+- Topic model: BERTopic (initialized with the above embedder)
+
+---
+
+### Offline Setup Details
+
+The codebase uses:
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+to force Hugging Face and SentenceTransformers to run without internet access.
+
+---
+
+### Project Goals
+
+Copilot should assume the following intent:
+
+1. Input: CSV of transcripts (Interaction GUID + transcript text).  
+2. Output:  
+   - Topics discovered automatically using BERTopic.  
+   - (Optional) Matching against a predefined list of topics and returning % likeness.  
+   - Export to CSV with columns [InteractionGUID, DominantTopic, TopicConfidence, SimilarTopics].  
+3. Requirements:  
+   - All models run locally.  
+   - Code must handle large datasets (hundreds of thousands of transcripts).  
+   - No API calls or online dependencies.  
+   - Clean, readable Python scripts.
+
+---
+
+### Additional Notes
+
+- Transcripts are known to be pension-related, but "pensions" should not appear as an explicit topic label.  
+- Code should include clear logging/progress (using tqdm or standard logging).  
+- Visual Studio 2022 is used for running scripts ad hoc.  
+- PowerShell scripts are used to export data from SQL to CSV — not integrated into Python.  
+- GPU acceleration is optional but should be used if available.
+
+---
+
+### Tasks Copilot Can Assist With
+
+After reading this context, you (Copilot) can help with:
+
+- Refining or extending preprocessing (cleaning, tokenization, stopword handling).  
+- Writing embedding + clustering code for BERTopic.  
+- Implementing custom topic similarity matching logic.  
+- Generating reports or CSV outputs.  
+- Optimizing for large-scale datasets (batch embeddings, multiprocessing).  
+- Adding visualization or interpretability scripts (e.g., Plotly, UMAP projections).  
+- Writing tests or environment diagnostics.
+
+---
+
+End of context.
